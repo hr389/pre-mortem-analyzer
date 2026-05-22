@@ -1,0 +1,73 @@
+{
+  "skill_name": "pre-mortem-analyzer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Проведи Pre-Mortem аналіз для SaaS-інструменту автоматизації email-розсилок для малого бізнесу. Запуск на ринок США, модель підписки, $49/міс.",
+      "expected_output": "Full Pre-Mortem with all 5 phases: failure definition with metrics, 3 internal failure causes with mechanisms, risk prioritization with justification, field test with budget/timeline/metrics table, mitigation with stop criterion.",
+      "expectations": [
+        "Failure definition includes at least 3 measurable signals (numbers or percentages)",
+        "All three failure causes are internal — no mention of war, recession, or competitors launching as causes",
+        "Each cause has a failure chain (mechanism), not just a label",
+        "Risk selection explicitly compares all three risks and explains why one is chosen",
+        "Field test includes budget with line items (not a single total number)",
+        "Field test includes a weekly timeline",
+        "Field test includes a success/failure metrics table with thresholds",
+        "Mitigation includes short-term actions (0-90 days)",
+        "Mitigation ends with an explicit stop criterion (one sentence with a specific threshold)"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Оціни цей Pre-Mortem аналіз і скажи що зроблено добре, що слабко, і яка загальна оцінка:\n\n'Проєкт може провалитись через конкурентів, відсутність грошей і технічні проблеми. Якщо не буде клієнтів — закриємо. MVP: чат-бот у Telegram. LTV: підписка.'",
+      "expected_output": "Scorecard evaluation with per-block scores, weighted total, and specific fixes for each weak block.",
+      "expectations": [
+        "Output includes a scorecard with scores for at least 4 blocks (failure definition, causes, field test, mitigation)",
+        "Output identifies that causes include external factors (конкурентів, відсутність грошей) as a weakness",
+        "Output identifies missing field test as a gap",
+        "Output identifies missing stop criterion as a gap",
+        "Output gives a weighted total score",
+        "Output includes at least 2 specific recommendations for improvement"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Мені потрібен тільки польовий тест для ризику: наш B2B HR-інструмент не має інтеграції з популярними ATS-системами, тому HR-менеджери не захочуть переходити на новий продукт. Бюджет $3000, 3 тижні.",
+      "expected_output": "Field test plan only (Phase 4), respecting the $3000 budget and 3-week timeline constraints.",
+      "expectations": [
+        "Output focuses only on the field test — does not generate full 5-phase Pre-Mortem",
+        "Output includes a clear hypothesis statement",
+        "Budget breakdown has line items that sum to approximately $3000 or less",
+        "Timeline is 3 weeks or less",
+        "Output includes a metrics table with success and failure thresholds",
+        "Method is appropriate for the ICP mismatch / switching cost risk type"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Run a pre-mortem for a mobile app that connects freelance pet sitters with pet owners in London. Subscription model, £15/month for pet owners.",
+      "expected_output": "Full Pre-Mortem in English (matching user language), all 5 phases.",
+      "expectations": [
+        "Output is in English (matching the user's language)",
+        "Failure definition includes measurable signals appropriate for a marketplace/subscription product",
+        "At least one cause addresses the cold-start / two-sided marketplace problem",
+        "Field test method is appropriate for validating marketplace demand (not just product features)",
+        "Competitor benchmark is included or offer to include it",
+        "Stop criterion is explicit and binary"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Які три причини краху найімовірніші для AI-рекрутера, який працює через WhatsApp і наймає водіїв? Тільки ризики, без решти.",
+      "expected_output": "Three failure causes only, each with mechanism + evidence + early signal. No other phases.",
+      "expectations": [
+        "Output contains exactly 3 failure causes",
+        "Output does not include failure definition, field test, or mitigation phases",
+        "All causes are internal (not competitor actions or market downturns)",
+        "At least one cause references the distribution/candidate pool problem",
+        "At least one cause references compliance or trust gap for driver hiring",
+        "Each cause has an early signal metric"
+      ]
+    }
+  ]
+}
